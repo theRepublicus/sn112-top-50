@@ -12,17 +12,17 @@ tr:hover{filter:brightness(1.16)}#status{color:var(--mint)}
 <header><strong><span class="mint">ϟ</span> THOR <span class="badge" style="--c:var(--mint)">SN112</span></strong><small><span id="status"></span> <span id="asof"></span></small></header>
 <div class="row hero"><div><h1>Top 50 holders</h1><p>SN112 alpha by coldkey, ranked by total stake including locked alpha.</p></div><button id="export">↓ Export visible CSV</button></div>
 <div class="panel stats" id="stats"></div>
-<section class="panel"><div class="row"><h2>Share of top 50 holdings</h2><button id="reset">Show all 50</button></div><div id="bar"></div><div id="groups"></div><p id="hint">Select a category to filter. Internal includes the owner key and team. Side fund and THOR Chain buys are counted separately.</p></section>
+<section class="panel"><div class="row"><h2>Share of top 50 holdings</h2><button id="reset">Show all 50</button></div><div id="bar"></div><div id="groups"></div><p id="hint">Select a category to filter. Internal includes the owner key, owner mining wallet and team. Side fund and THOR Chain buys are counted separately.</p></section>
 <section class="panel"><div class="row"><div><h2 id="title"></h2><p id="subtotal"></p></div><nav><input type="search" id="find" placeholder="Search address, tag or alias" aria-label="Search holders"><select id="order" aria-label="Order holders"><option>Rank</option><option>Category</option><option>Locked alpha</option></select></nav></div>
 <div id="scopes"><button data-scope="">All</button><button data-scope="Internal">Internal</button><button data-scope="Third party">Third parties</button><button data-scope="Side fund">Side fund</button><button data-scope="THOR Chain buys">THOR Chain buys</button></div><p id="address">Select an address to reveal and copy the full coldkey. <span id="msg"></span></p>
 <div class="scroll"><table><thead><tr><th>Rank</th><th>Wallet</th><th>Category</th><th>Stake α</th><th>Top 50 share</th><th>Value τ</th><th>Locked α</th><th>Annotation</th></tr></thead><tbody id="list"></tbody></table></div></section>
 <footer><strong>Data and coverage</strong><p>Hourly snapshot from Finney. The <a href="https://taosis.com/subnets/112">Taosis top 100</a> candidate list is dated SOURCE_HERE. Labelled wallets are also checked. Each balance is queried at the same finalized block. New holders may be missed until the candidate list refreshes.</p><p>Categories follow full coldkey addresses across rank changes. Public network roles appear in the annotation column. “Not reviewed” means a wallet has no assigned category. THOR Chain buys is a wallet label, not a claim about how all its tokens were acquired.</p><p>Shares use total stake of the top 50, including escrow and owner. Spot values use PRICE_HERE τ per α before slippage. <a href="./SN112-top-50.csv">All 50 CSV</a> · <a href="./THOR-chain-buys.csv">THOR Chain buys CSV</a></p></footer>
 </main><script>
 const data=DATA_HERE
-const colors={'Team':'#83bdff','Owner key':'#acceff','Side fund':'#be9bff','THOR Chain buys':'#5ae6be','Third party':'#e1e9f4','Not reviewed':'#9babbf'}
+const colors={'Team':'#83bdff','Owner key':'#acceff','Owner mining wallet':'#65c9ff','Side fund':'#be9bff','THOR Chain buys':'#5ae6be','Third party':'#e1e9f4','Not reviewed':'#9babbf'}
 const $=id=>document.getElementById(id),fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),sum=(a,k='alpha')=>a.reduce((v,r)=>v+r[k],0)
 const tagged=data.filter(r=>r.alias)
-const internal=r=>['Team','Owner key'].includes(r.category)
+const internal=r=>['Team','Owner key','Owner mining wallet'].includes(r.category)
 const team=data.filter(internal)
 const date=new Date(data[0].utc)
 $('asof').textContent=' · Block '+fmt(data[0].block,0)+' · '+date.toISOString().slice(0,16).replace('T',' ')+' UTC'
@@ -43,7 +43,7 @@ check()
 setInterval(check,300000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
 let cat='',shown=[]
-$('stats').innerHTML=[['Top 50 stake',fmt(sum(data))+' α','50 distinct coldkeys'],['Internal stake',fmt(sum(team))+' α',fmt(sum(team,'top50_pct'))+'% · owner + team'],['THOR Chain buys',fmt(sum(tagged))+' α',fmt(sum(tagged,'top50_pct'))+'% · '+tagged.length+' wallets'],['Top 10 share',fmt(sum(data.slice(0,10),'top50_pct'))+'%','Of top 50 holdings']].map(([l,v,s],i)=>'<div><p>'+l+'</p><b class="'+(i===1||i===2?'mint':'')+'">'+v+'</b><small>'+s+'</small></div>').join('')
+$('stats').innerHTML=[['Top 50 stake',fmt(sum(data))+' α','50 distinct coldkeys'],['Internal stake',fmt(sum(team))+' α',fmt(sum(team,'top50_pct'))+'% · owner wallets + team'],['THOR Chain buys',fmt(sum(tagged))+' α',fmt(sum(tagged,'top50_pct'))+'% · '+tagged.length+' wallets'],['Top 10 share',fmt(sum(data.slice(0,10),'top50_pct'))+'%','Of top 50 holdings']].map(([l,v,s],i)=>'<div><p>'+l+'</p><b class="'+(i===1||i===2?'mint':'')+'">'+v+'</b><small>'+s+'</small></div>').join('')
 for(const [name,c] of Object.entries(colors)){
  const group=data.filter(r=>r.category===name),pct=sum(group,'top50_pct')
  $('bar').innerHTML+='<div title="'+name+' · '+fmt(pct)+'%" style="--c:'+c+';flex:'+pct+'"></div>'
