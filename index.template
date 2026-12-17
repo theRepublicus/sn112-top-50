@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SN112 • Top 50 holders</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1017;color:#edf4fa;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;--muted:#9fadc1;--mint:#5ae6be;--line:#283240}main{width:min(1210px,94%);margin:auto;padding:24px 0 44px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding-bottom:18px;border-bottom:1px solid var(--line)}header strong{letter-spacing:2px;font-size:17px}small,p,footer{color:var(--muted);font-size:13px;margin:0}h1{font-size:clamp(32px,5vw,46px);letter-spacing:-1.8px;margin:0}h2{font-size:18px;margin:0}a,.mint{color:var(--mint)}button,input,select{font:inherit;color:inherit;background:#18222e;border:1px solid #334051;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:var(--mint)}input{background:#0c131c;cursor:text;max-width:100%}.hero{margin:23px 0}.panel{background:#111a24;border:1px solid var(--line);border-radius:15px;margin-bottom:18px;padding:21px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stats b{font-size:clamp(21px,2.4vw,31px);display:block;letter-spacing:-.9px}.stats div{padding-left:18px;border-left:1px solid var(--line)}.stats div:first-child{border:0;padding-left:0}#bar{display:flex;gap:3px;height:14px;overflow:hidden;border-radius:5px;margin:17px 0}#bar div{background:var(--c)}#groups{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#groups button{text-align:left;background:#141f2b;padding:12px}#groups button.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#141f2b)}#groups strong{color:var(--c);font-weight:600}.badge{font-weight:600;font-size:12px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);padding:5px 9px;border-radius:5px}.scroll{overflow:auto;max-height:78vh;margin-top:14px}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right}td,th{border-bottom:1px solid var(--line);padding:12px 9px}th{font-size:12px;color:var(--muted);background:#18222e;position:sticky;top:0;font-weight:500}tr>*:nth-child(-n+3),tr>*:last-child{text-align:left}td:last-child{font-size:12px;color:#b8c6d8}tr.tag{background:#112c2c}tr:hover{background:#1d2b39}td button{padding:3px 0;border:0;background:none;font:13px monospace;color:#cbd9ec}td button:hover{color:var(--mint)}td b{margin-right:9px}footer{line-height:1.8}#address{overflow-wrap:anywhere;margin-top:12px;color:#c4d9ec}#reset{background:none;padding:5px 11px}#export{background:var(--mint);color:#052b23;font-weight:600}#hint{margin-top:8px}#msg{color:var(--mint)}@media(max-width:760px){.stats,#groups{grid-template-columns:1fr 1fr}.panel{padding:13px}.stats div{padding:0;border:0}#groups button{padding:8px;font-size:12px}#groups small{font-size:11px}nav{gap:6px}input{width:100%}td,th{padding:10px 6px}td b{display:block}td button{font-size:11px}.badge{font-size:11px;padding:5px}#groups .row{gap:3px}.stats b{font-size:20px}}@media print{.scroll{max-height:none;overflow:visible}body{zoom:.7}tr{break-inside:avoid}nav,#export{display:none}}
+
+tr.team{background:#192b40}tr.fund{background:#2b2640}tr.team td:first-child{box-shadow:inset 3px 0 #71b6ff}tr.fund td:first-child{box-shadow:inset 3px 0 #b69afe}tr.tag td:first-child{box-shadow:inset 3px 0 var(--mint)}
+tr:hover{filter:brightness(1.16)}#status{color:var(--mint)}
+#scopes{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0}#scopes button{font-size:13px;padding:6px 12px}#scopes .sel{background:#dcefff;color:#122234}
+#groups button{border-left:3px solid var(--c)}#groups .active{outline:1px solid var(--c)}
+#stats div:nth-child(2) b{color:#82bdff}#stats div:nth-child(3) b{color:var(--mint)}
+@media(max-width:600px){#stats b{font-size:18px}#groups .row{display:block}#groups b,#groups small{display:block}.panel{padding:11px}#scopes button{padding:5px 7px}}
+</style><main>
+<header><strong><span class="mint">ϟ</span> THOR <span class="badge" style="--c:var(--mint)">SN112</span></strong><small><span id="status"></span> <span id="asof"></span></small></header>
+<div class="row hero"><div><h1>Top 50 holders</h1><p>SN112 alpha by coldkey, ranked by total stake including locked alpha.</p></div><button id="export">↓ Export visible CSV</button></div>
+<div class="panel stats" id="stats"></div>
+<section class="panel"><div class="row"><h2>Share of top 50 holdings</h2><button id="reset">Show all 50</button></div><div id="bar"></div><div id="groups"></div><p id="hint">Select a category to filter. Internal includes the owner key and team. Side fund and THOR Chain buys are counted separately.</p></section>
+<section class="panel"><div class="row"><div><h2 id="title"></h2><p id="subtotal"></p></div><nav><input type="search" id="find" placeholder="Search address, tag or alias" aria-label="Search holders"><select id="order" aria-label="Order holders"><option>Rank</option><option>Category</option><option>Locked alpha</option></select></nav></div>
+<div id="scopes"><button data-scope="">All</button><button data-scope="Internal">Internal</button><button data-scope="Third party">Third parties</button><button data-scope="Side fund">Side fund</button><button data-scope="THOR Chain buys">THOR Chain buys</button></div><p id="address">Select an address to reveal and copy the full coldkey. <span id="msg"></span></p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Wallet</th><th>Category</th><th>Stake α</th><th>Top 50 share</th><th>Value τ</th><th>Locked α</th><th>Annotation</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<footer><strong>Data and coverage</strong><p>Hourly snapshot from Finney. The <a href="https://taosis.com/subnets/112">Taosis top 100</a> candidate list is dated SOURCE_HERE. Labelled wallets are also checked. Each balance is queried at the same finalized block. New holders may be missed until the candidate list refreshes.</p><p>Categories follow full coldkey addresses across rank changes. Public network roles appear in the annotation column. “Not reviewed” means a wallet has no assigned category. THOR Chain buys is a wallet label, not a claim about how all its tokens were acquired.</p><p>Shares use total stake of the top 50, including escrow and owner. Spot values use PRICE_HERE τ per α before slippage. <a href="./SN112-top-50.csv">All 50 CSV</a> · <a href="./THOR-chain-buys.csv">THOR Chain buys CSV</a></p></footer>
+</main><script>
+const data=DATA_HERE
+const colors={'Team':'#83bdff','Owner key':'#acceff','Side fund':'#be9bff','THOR Chain buys':'#5ae6be','Third party':'#e1e9f4','Not reviewed':'#9babbf'}
+const $=id=>document.getElementById(id),fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),sum=(a,k='alpha')=>a.reduce((v,r)=>v+r[k],0)
+const tagged=data.filter(r=>r.alias)
+const internal=r=>['Team','Owner key'].includes(r.category)
+const team=data.filter(internal)
+const date=new Date(data[0].utc)
+$('asof').textContent=' · Block '+fmt(data[0].block,0)+' · '+date.toISOString().slice(0,16).replace('T',' ')+' UTC'
+async function check(){
+ const stale=Date.now()-date.getTime()>7200000
+ $('status').textContent=stale?'Delayed':'Updates hourly'
+ $('status').style.color=stale?'#ffc680':'var(--mint)'
+ try{
+  const resp=await fetch('./block.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
+  if(resp.ok && (await resp.json())>data[0].block){
+   const url=new URL(location.href)
+   url.searchParams.set('v',Math.floor(Date.now()/60000))
+   if(url.href!==location.href)location.replace(url)
+  }
+ }catch{ $('status').textContent='Offline' }
+}
+check()
+setInterval(check,300000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+let cat='',shown=[]
+$('stats').innerHTML=[['Top 50 stake',fmt(sum(data))+' α','50 distinct coldkeys'],['Internal stake',fmt(sum(team))+' α',fmt(sum(team,'top50_pct'))+'% · owner + team'],['THOR Chain buys',fmt(sum(tagged))+' α',fmt(sum(tagged,'top50_pct'))+'% · '+tagged.length+' wallets'],['Top 10 share',fmt(sum(data.slice(0,10),'top50_pct'))+'%','Of top 50 holdings']].map(([l,v,s],i)=>'<div><p>'+l+'</p><b class="'+(i===1||i===2?'mint':'')+'">'+v+'</b><small>'+s+'</small></div>').join('')
+for(const [name,c] of Object.entries(colors)){
+ const group=data.filter(r=>r.category===name),pct=sum(group,'top50_pct')
+ $('bar').innerHTML+='<div title="'+name+' · '+fmt(pct)+'%" style="--c:'+c+';flex:'+pct+'"></div>'
+ $('groups').innerHTML+='<button style="--c:'+c+'" data-group="'+name+'"><div class="row"><strong>● '+name+'</strong><b>'+fmt(pct)+'%</b></div><div class="row"><small>'+group.length+' wallet'+(group.length>1?'s':'')+'</small><small>'+fmt(sum(group))+' α</small></div></button>'
+}
+function render(){
+ const q=$('find').value.trim().toLowerCase()
+ shown=data.filter(r=>(!cat||r.category===cat||(cat==='Internal'&&internal(r)))&&[r.alias,r.coldkey,r.category,r.annotation].join(' ').toLowerCase().includes(q))
+ if($('order').selectedIndex===1)shown.sort((a,b)=>a.category.localeCompare(b.category))
+ if($('order').selectedIndex===2)shown.sort((a,b)=>b.locked_alpha-a.locked_alpha)
+ document.querySelectorAll('[data-group]').forEach(b=>{b.classList.toggle('active',b.dataset.group===cat);b.setAttribute('aria-pressed',b.dataset.group===cat)})
+ document.querySelectorAll('[data-scope]').forEach(b=>b.classList.toggle('sel',b.dataset.scope===cat))
+ $('title').textContent=cat||'Holder ranking'
+ $('subtotal').textContent=shown.length+' of 50 wallets · '+fmt(sum(shown))+' α · '+fmt(sum(shown,'top50_pct'))+'% of top 50'
+ $('list').innerHTML=shown.map(r=>'<tr class="'+(r.alias?'tag':internal(r)?'team':r.category==='Side fund'?'fund':'')+'"><td>#'+r.rank+'</td><td><b class="mint">'+r.alias+'</b><button data-key="'+r.coldkey+'" title="'+r.coldkey+'">'+r.coldkey.slice(0,7)+'…'+r.coldkey.slice(-6)+'</button></td><td><span class="badge" style="--c:'+colors[r.category]+'">'+r.category+'</span></td><td>'+fmt(r.alpha)+'</td><td>'+fmt(r.top50_pct)+'%</td><td>'+fmt(r.tao_value)+'</td><td>'+fmt(r.locked_alpha)+'</td><td>'+r.annotation+'</td></tr>').join('')||'<tr><td colspan="8">No matching wallets</td></tr>'
+ $('export').disabled=!shown.length
+ document.querySelector('.scroll').scrollTop=0
+}
+$('scopes').onclick=e=>{if(e.target.matches('button')){cat=e.target.dataset.scope;$('find').value='';render()}}
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){cat=cat===b.dataset.group?'':b.dataset.group;$('find').value='';render()}}
+$('find').oninput=$('order').onchange=render
+$('reset').onclick=()=>{cat='';$('find').value='';$('order').selectedIndex=0;render()}
+$('list').onclick=async e=>{const k=e.target.dataset.key;if(!k)return;$('address').textContent=k;try{await navigator.clipboard.writeText(k);$('address').textContent=k+' · Copied'}catch{}}
+$('export').onclick=()=>{const a=document.createElement('a'),csv=[Object.keys(data[0]),...shown.map(Object.values)].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='SN112-holders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+render()
+</script></html>
