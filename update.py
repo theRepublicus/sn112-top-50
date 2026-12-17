@@ -1,6 +1,7 @@
 """Rank SN112 candidates at a single finalized block. Python 3, standard library."""
 from pathlib import Path
 from datetime import datetime, timezone
+from analysis112 import analyze
 import time, json, hashlib, csv
 from urllib.request import Request, urlopen
 from io import BytesIO
@@ -89,26 +90,31 @@ assert set(out)==set(keys.values())
 stamp=datetime.fromtimestamp(ts/1000,timezone.utc)
 rows=[]
 for k,(v,l,u) in sorted(out.items(),key=lambda x:(-x[1][0],x[0])):
-    if len(rows)>=50 or not v: break
+    if not v: break
     assert l+u==v
     category,alias=registry.get(k,('Not reviewed',''))
     notes=[role.capitalize() for role in src.get(k,[]) if role!='owner']
     if alias: notes.append('THOR wallet')
     if l: notes.append(f'{100*l/v:.1f}% locked')
-    rows.append(dict(rank=len(rows)+1,alias=alias,coldkey=k,category=category,alpha=v/1e9,
+    rows.append(dict(rank=len(rows)+1,escrow="escrow" in src.get(k,[]),alias=alias,coldkey=k,category=category,alpha=v/1e9,
         locked_alpha=l/1e9,available_alpha=u/1e9,tao_value=v*price/1e18,annotation=' · '.join(notes) or '—'))
-assert len(rows)==50
+assert len(rows)>=50
+analysis=analyze(rpc,fetch,h,rows,price)
+analysis['watch']=[r for r in rows if r['outside']]
+analysis['count']=len(rows)
+rows=rows[:50]
 total=sum(r['alpha'] for r in rows)
 for r in rows:
     r.update(top50_pct=100*r['alpha']/total,block=height,utc=stamp.isoformat())
-for name,items in [('SN112-top-50',rows),('THOR-chain-buys',[r for r in rows if r['alias']])]:
+for r in analysis['watch']:r.update(block=height,utc=stamp.isoformat())
+for name,items in [('SN112-outside',analysis['watch']),('SN112-top-50',rows),('THOR-chain-buys',[r for r in rows if r['alias']])]:
     with (site/(name+'.csv')).open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=rows[0].keys())
+        writer=csv.DictWriter(f,fieldnames=sorted({key for item in items for key in item}) if items else rows[0].keys())
         writer.writeheader()
         writer.writerows(items)
 asof=datetime.fromisoformat(snapshot['as_of'].replace('Z','+00:00')).astimezone(timezone.utc)
 info=asof.strftime('%d %b %Y %H:%M UTC')+(' (cached)' if fallback else '')
-html=Path('index.template').read_text().replace('DATA_HERE',json.dumps(rows,ensure_ascii=False)).replace('PRICE_HERE',f'{price/1e9:.9f}').replace('SOURCE_HERE',info)
+html=Path('index.template').read_text().replace('ANALYSIS_HERE',json.dumps(analysis,ensure_ascii=False)).replace('DATA_HERE',json.dumps(rows,ensure_ascii=False)).replace('PRICE_HERE',f'{price/1e9:.9f}').replace('SOURCE_HERE',info)
 (site/'index.html').write_text(html)
 (site/'block.json').write_text(str(height))
 cache.write_text(json.dumps(snapshot,indent=2)+'\n')

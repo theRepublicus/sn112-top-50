@@ -8,19 +8,99 @@ tr:hover{filter:brightness(1.16)}#status{color:var(--mint)}
 #groups button{border-left:3px solid var(--c)}#groups .active{outline:1px solid var(--c)}
 #stats div:nth-child(2) b{color:#82bdff}#stats div:nth-child(3) b{color:var(--mint)}
 @media(max-width:600px){#stats b{font-size:18px}#groups .row{display:block}#groups b,#groups small{display:block}.panel{padding:11px}#scopes button{padding:5px 7px}}
+
+.ownership,#sales{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0}
+#control{display:block;color:var(--mint);font-size:clamp(38px,5vw,56px);line-height:1.24;letter-spacing:-2px}
+.ownership label{display:flex;align-items:center;gap:8px;cursor:pointer;margin:9px 0}
+.ownership input{accent-color:var(--mint);width:16px;height:16px}.ownership b{margin-left:auto;color:#bed3ef}
+#meter{height:12px;border-radius:4px;margin:16px 0 9px}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+summary{cursor:pointer;color:#bdcbe1}details p,#coverage,#reason{margin-top:8px}
+.risk{margin:18px 0}.risk b{font-size:clamp(19px,2.4vw,27px)}.risk div:first-child b,#watchTotal{color:var(--mint)}
+#sales{grid-template-columns:repeat(4,1fr);gap:10px}
+#sales article{padding:13px;background:#192430;border-radius:9px}
+#sales b{display:block;font-size:21px;margin:5px 0}
+#sales article div{background:#324052;height:5px;margin:10px 0}
+#sales i{display:block;background:#ffb979;height:100%}
+#watch .scroll{max-height:400px}#filters{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+#filters [aria-pressed=true]{background:#dcefff;color:#122234}
+#watch a{font-size:13px}#evidence td:nth-child(3){color:#f6cb90;font-size:12px}
+@media(max-width:760px){.ownership{grid-template-columns:1fr}#sales{grid-template-columns:1fr 1fr}#sales article{padding:8px}#sales small{font-size:11px}#filters button{padding:7px 9px;font-size:12px}.ownership label{font-size:13px}.risk b{font-size:18px}.risk{gap:10px}}
 </style><main>
 <header><strong><span class="mint">ϟ</span> THOR <span class="badge" style="--c:var(--mint)">SN112</span></strong><small><span id="status"></span> <span id="asof"></span></small></header>
-<div class="row hero"><div><h1>Top 50 holders</h1><p>SN112 alpha by coldkey, ranked by total stake including locked alpha.</p></div><button id="export">↓ Export visible CSV</button></div>
-<div class="panel stats" id="stats"></div>
+<div class="row hero"><div><h1>SN112 holders</h1><p>SN112 alpha by coldkey, ranked by total stake including locked alpha.</p></div><button id="export">↓ Export ranking CSV</button></div>
+<section class="panel" id="supply">
+<div class="row"><h2>Supply control</h2><small>All SN112 · same finalized block</small></div>
+<div class="ownership"><div><p>Share of circulating α</p><strong id="control"></strong><p id="fraction"></p></div><div><p>Owner keys and team included</p><label><input id="thor" type="checkbox"> Include THOR Chain buys <b id="thamt"></b></label><label><input id="side" type="checkbox"> Include side fund <b id="sfamt"></b></label></div></div>
+<div id="meter"></div><div class="row"><small id="both"></small><small id="gross"></small></div>
+<details><summary>How supply is counted</summary><p id="math"></p><p>Circulating α here means holder-owned alpha, including locks and basket escrow. This follows <a href="https://github.com/opentensor/subtensor/blob/main/pallets/subtensor/src/staking/lock.rs">Finney’s eligible alpha calculation</a>. Pool reserves are already outside SubnetAlphaOut. The gross share uses SubnetAlphaOut before deductions. Control is based on assigned wallet categories. The checkboxes affect only this panel.</p></details>
+</section>
+<section class="panel">
+<div class="row"><h2>Potential sell pressure</h2><small id="pool"></small></div>
+<div class="stats risk" id="risk"></div>
+<p id="outsideNote"></p>
+<div id="sales"></div>
+<p id="saleNote"></p>
+<details><summary>Scope and limitations</summary><p>These are separate single-sale simulations using Finney’s SwapRuntimeApi.sim_swap_alpha_for_tao at the snapshot block. Each starts from the same pool. The discount compares estimated proceeds with the spot value of the input, including fees and slippage. It is not the final price change. Actual execution can differ. No sale is assumed or submitted.</p><p id="tail"></p></details>
+</section>
+<section class="panel" id="watch">
+<div class="row"><h2>Outside wallets still holding</h2><a href="./SN112-outside.csv">Download watchlist CSV</a></div>
+<p id="coverage"></p>
+<div id="filters"><button data-view="pattern">Bot signals</button><button data-view="early">Early buyers</button><button data-view="prior">Held before swap</button><button data-view="all">All outside</button></div>
+<div class="row"><p id="watchTotal"></p><input id="lookup" type="search" placeholder="Find a coldkey" aria-label="Search outside wallets"></div>
+<p id="reason"></p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Wallet ↗</th><th>Pattern evidence</th><th>Unlocked α</th><th>Current α</th><th>Pre-swap α</th><th>First buy seen</th><th>Buys / sells</th><th>Last trade seen</th></tr></thead><tbody id="evidence"></tbody></table></div>
+<details><summary>Screening rules and sources</summary><p>Early buyers have an observed buy before block 9,457,061 on 7 Nov 2026. A prior balance alone cannot prove a purchase. The pre-swap column is an archive read at block 9,457,060. A wallet can exit and re-enter between snapshots.</p><p>Bot signals flag at least five buys of the same size (TAO rounded to two decimals) on at least three UTC dates, or four or more adjacent trades 1–10 blocks apart spread across at least two UTC dates. Manual trading can match either pattern. Both screens can include the same wallet. Their balances must not be added together.</p><p>Buy and sell evidence comes from the <a href="https://therepublicus.github.io/sn112-token-analysis/trades.json">published SN112 trade history</a>, including its exited-wallet records. The feed covers selected addresses and dates. Missing records do not imply inactivity. The hourly job checks for new data and revalues balances even when the feed has not changed.</p></details>
+</section>
+<h2 style="margin:26px 0 12px">Top 50 holders</h2><div class="panel stats" id="stats"></div>
 <section class="panel"><div class="row"><h2>Share of top 50 holdings</h2><button id="reset">Show all 50</button></div><div id="bar"></div><div id="groups"></div><p id="hint">Select a category to filter. Internal includes the owner key, owner mining wallet and team. Side fund and THOR Chain buys are counted separately.</p></section>
 <section class="panel"><div class="row"><div><h2 id="title"></h2><p id="subtotal"></p></div><nav><input type="search" id="find" placeholder="Search address, tag or alias" aria-label="Search holders"><select id="order" aria-label="Order holders"><option>Rank</option><option>Category</option><option>Locked alpha</option></select></nav></div>
 <div id="scopes"><button data-scope="">All</button><button data-scope="Internal">Internal</button><button data-scope="Third party">Third parties</button><button data-scope="Side fund">Side fund</button><button data-scope="THOR Chain buys">THOR Chain buys</button></div><p id="address">Select an address to reveal and copy the full coldkey. <span id="msg"></span></p>
-<div class="scroll"><table><thead><tr><th>Rank</th><th>Wallet</th><th>Category</th><th>Stake α</th><th>Top 50 share</th><th>Value τ</th><th>Locked α</th><th>Annotation</th></tr></thead><tbody id="list"></tbody></table></div></section>
-<footer><strong>Data and coverage</strong><p>Hourly snapshot from Finney. The <a href="https://taosis.com/subnets/112">Taosis top 100</a> candidate list is dated SOURCE_HERE. Labelled wallets are also checked. Each balance is queried at the same finalized block. New holders may be missed until the candidate list refreshes.</p><p>Categories follow full coldkey addresses across rank changes. Public network roles appear in the annotation column. “Not reviewed” means a wallet has no assigned category. THOR Chain buys is a wallet label, not a claim about how all its tokens were acquired.</p><p>Shares use total stake of the top 50, including escrow and owner. Spot values use PRICE_HERE τ per α before slippage. <a href="./SN112-top-50.csv">All 50 CSV</a> · <a href="./THOR-chain-buys.csv">THOR Chain buys CSV</a></p></footer>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Wallet</th><th>Category</th><th>Stake α</th><th>Circulating</th><th>Top 50 share</th><th>Value τ</th><th>Locked α</th><th>Annotation</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<footer><strong>Data and coverage</strong><p>Hourly snapshot from Finney. The <a href="https://taosis.com/subnets/112">Taosis top 100</a> candidate list is dated SOURCE_HERE. Labelled wallets are also checked. Each balance is queried at the same finalized block. New holders may be missed until the candidate list refreshes.</p><p>Categories follow full coldkey addresses across rank changes. Public network roles appear in the annotation column. “Not reviewed” means a wallet has no assigned category. THOR Chain buys is a wallet label, not a claim about how all its tokens were acquired.</p><p>Top 50 shares use total stake of the top 50, including escrow and owner. Spot values use PRICE_HERE τ per α before slippage. <a href="./SN112-top-50.csv">All 50 CSV</a> · <a href="./THOR-chain-buys.csv">THOR Chain buys CSV</a></p></footer>
 </main><script>
+const analysis=ANALYSIS_HERE
 const data=DATA_HERE
 const colors={'Team':'#83bdff','Owner key':'#acceff','Owner mining wallet':'#65c9ff','Side fund':'#be9bff','THOR Chain buys':'#5ae6be','Third party':'#e1e9f4','Not reviewed':'#9babbf'}
 const $=id=>document.getElementById(id),fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),sum=(a,k='alpha')=>a.reduce((v,r)=>v+r[k],0)
+const A=analysis, watch=A.watch,alpha=x=>fmt(x,0)+' α',pc=(x,y)=>fmt(100*x/y)+'%'
+const thor=A.optional['THOR Chain buys'],side=A.optional['Side fund']
+$('thamt').textContent=alpha(thor)
+$('sfamt').textContent=alpha(side)
+function ownership(){
+ const own=A.internal+($('thor').checked?thor:0)+($('side').checked?side:0)
+ $('control').textContent=pc(own,A.held)
+ $('fraction').textContent=alpha(own)+' of '+alpha(A.held)
+ $('gross').textContent=pc(own,A.out)+' of gross alpha out'
+ $('both').textContent='Owner + team '+pc(A.internal,A.held)+'  ·  Including both groups '+pc(A.internal+thor+side,A.held)
+ $('meter').style.background='linear-gradient(to right,#5ae6be '+pc(own,A.held)+',#303f52 0)'
+}
+$('thor').onchange=$('side').onchange=ownership
+ownership()
+$('math').textContent=alpha(A.out)+' gross alpha out − '+alpha(A.burned)+' burned − '+alpha(A.protocol)+' protocol-owned ≈ '+alpha(A.held)+' circulating.'
+const unlocked=rs=>sum(rs,'available_alpha'),avail=unlocked(watch)
+const flags=watch.filter(r=>r.pattern),early=watch.filter(r=>r.early),pre=watch.filter(r=>r.pre_swap_alpha>0)
+$('risk').innerHTML=[['Outside · unlocked',alpha(avail),pc(avail,A.held)+' of circulating'],['Early buyers',alpha(unlocked(early)),early.length+' wallets · unlocked'],['Bot signals',alpha(unlocked(flags)),flags.length+' wallets · unlocked'],['Outside · locked',alpha(sum(watch,'locked_alpha')),'Excluded from scenarios']].map(([l,v,s])=>'<div><p>'+l+'</p><b>'+v+'</b><small>'+s+'</small></div>').join('')
+$('outsideNote').textContent='Outside includes '+watch.length+' third-party or unreviewed wallets in the checked set. Owner, team, THOR Chain buys, side fund and protocol escrow are excluded. Early buyers and bot signals overlap.'
+$('pool').textContent=fmt(A.pool)+' τ in pool'
+$('tail').textContent=alpha(A.residual)+' of circulating supply remains outside the '+A.count+' measured balances. Its ownership and locks are unknown. Treating it all as unlocked would raise the outside estimate to '+alpha(avail+A.residual)+'. Escrow excluded separately totals '+alpha(A.escrow)+'.'
+$('sales').innerHTML=A.scenarios.map(s=>'<article><small>Sell '+s.pct+'% · '+alpha(s.alpha)+'</small><b>'+fmt(s.tao)+' τ</b><div><i style="width:'+100*s.tao/A.pool+'%"></i></div><small>'+fmt(s.discount,1)+'% below spot value</small></article>').join('')
+$('saleNote').textContent='Simulated TAO proceeds after fees and slippage. Bars show the share of pool TAO withdrawn. Unlocked balances measure capacity, not intent.'
+$('coverage').textContent=watch.filter(r=>r.buys!=='').length+' of '+watch.length+' outside wallets have trade records · Feed dated '+A.history+(A.cached?' (cached)':'')+' · Holdings updated hourly'
+let view='pattern'
+function drawWatch(){
+ const q=$('lookup').value.trim().toLowerCase()
+ const items=({pattern:flags,prior:pre,early,all:watch})[view].filter(r=>r.coldkey.toLowerCase().includes(q))
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))
+ $('watchTotal').textContent=items.length+' wallets · '+alpha(unlocked(items))+' unlocked · '+pc(unlocked(items),avail)+' of outside unlocked'
+ $('reason').textContent=({pattern:'Repeated buys or short trade gaps are clues only. No bot identity or current automation is confirmed.',early:'At least one recorded buy before the 7 Nov 2026 coldkey swap. Balances reflect current stake, including any later acquisitions.',prior:'Positive SN112 stake immediately before the swap and today. Transfers and rewards can also create a balance.',all:'All checked outside holders, including unreviewed addresses. A dash means no observation.'})[view]
+ $('evidence').innerHTML=items.map(r=>'<tr><td>#'+r.rank+'</td><td><a href="https://taosis.com/account/'+r.coldkey+'" target="_blank" rel="noopener" title="'+r.coldkey+'">'+r.coldkey.slice(0,7)+'…'+r.coldkey.slice(-6)+'</a></td><td>'+ (r.pattern||'—')+'</td><td>'+fmt(r.available_alpha)+'</td><td>'+fmt(r.alpha)+'</td><td>'+(r.pre_swap_alpha===''?'—':fmt(r.pre_swap_alpha))+'</td><td>'+(r.first_buy||'—')+'</td><td>'+(r.buys===''?'—':r.buys+' / '+r.sells)+'</td><td>'+(r.last_trade||'—')+'</td></tr>').join('')||'<tr><td colspan="9">No matching records</td></tr>'
+ $('watch').querySelector('.scroll').scrollTop=0
+}
+$('filters').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;drawWatch()}}
+$('lookup').oninput=drawWatch
+drawWatch()
+
 const tagged=data.filter(r=>r.alias)
 const internal=r=>['Team','Owner key','Owner mining wallet'].includes(r.category)
 const team=data.filter(internal)
@@ -58,7 +138,7 @@ function render(){
  document.querySelectorAll('[data-scope]').forEach(b=>b.classList.toggle('sel',b.dataset.scope===cat))
  $('title').textContent=cat||'Holder ranking'
  $('subtotal').textContent=shown.length+' of 50 wallets · '+fmt(sum(shown))+' α · '+fmt(sum(shown,'top50_pct'))+'% of top 50'
- $('list').innerHTML=shown.map(r=>'<tr class="'+(r.alias?'tag':internal(r)?'team':r.category==='Side fund'?'fund':'')+'"><td>#'+r.rank+'</td><td><b class="mint">'+r.alias+'</b><button data-key="'+r.coldkey+'" title="'+r.coldkey+'">'+r.coldkey.slice(0,7)+'…'+r.coldkey.slice(-6)+'</button></td><td><span class="badge" style="--c:'+colors[r.category]+'">'+r.category+'</span></td><td>'+fmt(r.alpha)+'</td><td>'+fmt(r.top50_pct)+'%</td><td>'+fmt(r.tao_value)+'</td><td>'+fmt(r.locked_alpha)+'</td><td>'+r.annotation+'</td></tr>').join('')||'<tr><td colspan="8">No matching wallets</td></tr>'
+ $('list').innerHTML=shown.map(r=>'<tr class="'+(r.alias?'tag':internal(r)?'team':r.category==='Side fund'?'fund':'')+'"><td>#'+r.rank+'</td><td><b class="mint">'+r.alias+'</b><button data-key="'+r.coldkey+'" title="'+r.coldkey+'">'+r.coldkey.slice(0,7)+'…'+r.coldkey.slice(-6)+'</button></td><td><span class="badge" style="--c:'+colors[r.category]+'">'+r.category+'</span></td><td>'+fmt(r.alpha)+'</td><td>'+fmt(r.supply_pct)+'%</td><td>'+fmt(r.top50_pct)+'%</td><td>'+fmt(r.tao_value)+'</td><td>'+fmt(r.locked_alpha)+'</td><td>'+r.annotation+'</td></tr>').join('')||'<tr><td colspan="9">No matching wallets</td></tr>'
  $('export').disabled=!shown.length
  document.querySelector('.scroll').scrollTop=0
 }

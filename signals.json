@@ -1,0 +1,213 @@
+{
+  "asof": "2026-12-10T05:15:53Z",
+  "records": {
+    "5DFsyzA2AsGfKYiHkgFvZnMFMnYHvrudU4FAsDiuKnngB8VX": {
+      "first_buy": "2026-11-01",
+      "early": true,
+      "pattern": "",
+      "buys": 6,
+      "sells": 1,
+      "last_trade": "2026-11-03"
+    },
+    "5GucDznrgpuKtdxNTm5fvHQeSST5f1FYhqfUdU3JgpeyPPA9": {
+      "first_buy": "2026-10-26",
+      "early": true,
+      "pattern": "7 \u00d7 15 \u03c4 on 3 days",
+      "buys": 13,
+      "sells": 0,
+      "last_trade": "2026-10-31"
+    },
+    "5F9yHSUKFq2NrgmequjTfzezuWcFv8GY1RWtQqMxrhy6oR6b": {
+      "first_buy": "2026-10-17",
+      "early": true,
+      "pattern": "",
+      "buys": 9,
+      "sells": 0,
+      "last_trade": "2026-10-19"
+    },
+    "5CcM7JZhiC3i1XAaeoVnELv2YbQt5NADyW9P7jJMwTmpM7bs": {
+      "first_buy": "2026-09-20",
+      "early": true,
+      "pattern": "",
+      "buys": 7,
+      "sells": 2,
+      "last_trade": "2026-10-17"
+    },
+    "5FyLPDfAJ8J4ppfsPofKZrTbDWrzt2W1marjEnxeTSSqPpcH": {
+      "first_buy": "2026-08-24",
+      "early": true,
+      "pattern": "",
+      "buys": 7,
+      "sells": 0,
+      "last_trade": "2026-09-13"
+    },
+    "5EvzyoSkSbaqRi2kZaE1a4tZ5kbN47ycoN5hpRTewn9p4wVb": {
+      "first_buy": "2026-10-21",
+      "early": true,
+      "pattern": "",
+      "buys": 18,
+      "sells": 15,
+      "last_trade": "2026-12-08"
+    },
+    "5EuxqP2Jx9moa2aGCNijvkyNgY6WHU9onYbt6rYVB9X1FPrN": {
+      "first_buy": "2026-09-29",
+      "early": true,
+      "pattern": "",
+      "buys": 3,
+      "sells": 1,
+      "last_trade": "2026-12-05"
+    },
+    "5HHEX3xEkP483qsioL7x2pGQa4mkWzSb5vxyGLUF2JRpqcfd": {
+      "first_buy": "2026-11-26",
+      "early": false,
+      "pattern": "",
+      "buys": 5,
+      "sells": 0,
+      "last_trade": "2026-12-05"
+    },
+    "5Esi7TwggxYtmi7eRBvLZyRPivjx1gSsRWXAfNAYo8DbYsmh": {
+      "first_buy": "2026-08-09",
+      "early": true,
+      "pattern": "",
+      "buys": 11,
+      "sells": 21,
+      "last_trade": "2026-11-23"
+    },
+    "5FvkF9ZQj5mAjiihkMVnSzL6zAB5G81jLqpKMdN8zyYAVikr": {
+      "first_buy": "2026-11-19",
+      "early": false,
+      "pattern": "",
+      "buys": 1,
+      "sells": 0,
+      "last_trade": "2026-11-19"
+    },
+    "5FWZDhKBi8nABn7juLu2Ly4MJ3LVtkQWNYuV1uy7mboytmux": {
+      "first_buy": "2026-08-19",
+      "early": true,
+      "pattern": "",
+      "buys": 2,
+      "sells": 7,
+      "last_trade": "2026-11-12"
+    },
+    "5EkMm4mp1SvHEHpRXW7PG93KEAJ1cdMudQBFH7ftWeN5ek3D": {
+      "first_buy": "2026-09-30",
+      "early": true,
+      "pattern": "",
+      "buys": 4,
+      "sells": 4,
+      "last_trade": "2026-10-29"
+    },
+    "5Ci1DAqDKzxeWSyd6zMkPYE7wMo7D9z4PcGdz1B8GVydpxAV": {
+      "first_buy": "2026-09-29",
+      "early": true,
+      "pattern": "",
+      "buys": 4,
+      "sells": 4,
+      "last_trade": "2026-10-29"
+    },
+    "5E2G7g7q6E8bXCe2MqpNL47oELrnfL3SYS5yu9yttopqvWB6": {
+      "first_buy": "2026-10-19",
+      "early": true,
+      "pattern": "7 \u00d7 15 \u03c4 on 3 days",
+      "buys": 12,
+      "sells": 0,
+      "last_trade": "2026-10-26"
+    },
+    "5ES84rfzpWFQQ5oWrPUTpKkWHD1CkSNYpXXqQ7DD3UErQM4w": {
+      "first_buy": "2026-09-29",
+      "early": true,
+      "pattern": "",
+      "buys": 5,
+      "sells": 7,
+      "last_trade": "2026-10-23"
+    },
+    "5CyGSPZNqQMsWCEjqjTHLtyhtuMEAERzGpgERq69sh8M5SHd": {
+      "first_buy": "2026-09-08",
+      "early": true,
+      "pattern": "",
+      "buys": 6,
+      "sells": 11,
+      "last_trade": "2026-10-23"
+    },
+    "5G3XTqF3JVG1HSy7ZxtdJanYFWRjWf2syNcF43JMXbAKedD8": {
+      "first_buy": "2026-09-23",
+      "early": true,
+      "pattern": "5 \u00d7 10 \u03c4 on 3 days \u00b7 4 short gaps",
+      "buys": 17,
+      "sells": 5,
+      "last_trade": "2026-10-16"
+    },
+    "5Ec5w1AF7PeCUSxgiycvkNTRaK9i21F94kqcZwrdorMs5VVE": {
+      "first_buy": "2026-09-15",
+      "early": true,
+      "pattern": "",
+      "buys": 3,
+      "sells": 0,
+      "last_trade": "2026-10-08"
+    },
+    "5H4A6Uk26q1LgCbz2vCQCMN19rRMVELG8k8pzvyxCCWykHC3": {
+      "first_buy": "2026-09-21",
+      "early": true,
+      "pattern": "",
+      "buys": 3,
+      "sells": 0,
+      "last_trade": "2026-09-29"
+    },
+    "5Hizb9e86UXMLxRRkTpeHtofnEtYcAFLSy4og5M6zF363WdN": {
+      "first_buy": "2026-09-21",
+      "early": true,
+      "pattern": "",
+      "buys": 1,
+      "sells": 0,
+      "last_trade": "2026-09-21"
+    },
+    "5DyXDxf3dzqa43Jkg8BQCY8MvCUWPuQgqFySVkkUTyr7cSEK": {
+      "first_buy": "2026-09-19",
+      "early": true,
+      "pattern": "",
+      "buys": 3,
+      "sells": 0,
+      "last_trade": "2026-09-19"
+    },
+    "5GThszo8xqpgf9ztZuHNhL9D8PE47uchEWjYa5pjRya2P7xm": {
+      "first_buy": "2026-09-19",
+      "early": true,
+      "pattern": "",
+      "buys": 4,
+      "sells": 0,
+      "last_trade": "2026-09-19"
+    },
+    "5F29KYWdFmsg567Gb5BjEtd9FMJT9NPw5XyWeB86EXJi6cBZ": {
+      "first_buy": "2025-10-28",
+      "early": true,
+      "pattern": "10 \u00d7 1 \u03c4 on 8 days",
+      "buys": 17,
+      "sells": 0,
+      "last_trade": "2026-08-02"
+    },
+    "5DLmDmaemU3rnQY5HCeWLCvvsSaw4wKD82aX7SwDWFEnuyi5": {
+      "first_buy": "2025-10-13",
+      "early": true,
+      "pattern": "11 \u00d7 1 \u03c4 on 9 days",
+      "buys": 18,
+      "sells": 0,
+      "last_trade": "2026-07-28"
+    },
+    "5CoD2zfW1EwZRpuFvw4Pz7Q2KS2encKeycwkA6eXLskFZ57b": {
+      "first_buy": "2025-10-05",
+      "early": true,
+      "pattern": "11 \u00d7 1 \u03c4 on 7 days",
+      "buys": 19,
+      "sells": 0,
+      "last_trade": "2026-07-27"
+    },
+    "5GKCuxn7AeQEvBaTydRZZ3LPKrrUALfNkh3BiHQoWyUHhvfo": {
+      "first_buy": "2026-07-15",
+      "early": true,
+      "pattern": "",
+      "buys": 1,
+      "sells": 0,
+      "last_trade": "2026-07-15"
+    }
+  }
+}
