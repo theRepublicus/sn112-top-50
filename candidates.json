@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-29T13:35:00.208514+00:00",
+  "as_of": "2026-12-29T19:57:30.124373+00:00",
   "roles": {
     "5C7sX7pdVXVMGPu8ratNMTmC5gEsFrGqWJzvCNPQPya7eUAw": [
       "validator"
@@ -45,21 +45,22 @@
     "5HHEX3xEkP483qsioL7x2pGQa4mkWzSb5vxyGLUF2JRpqcfd": [],
     "5E7566nBb23nPsZ6rHj2d47EUv3XjvHrS1yPePrRXpEt9b1k": [],
     "5GKCuxn7AeQEvBaTydRZZ3LPKrrUALfNkh3BiHQoWyUHhvfo": [],
+    "5CyGSPZNqQMsWCEjqjTHLtyhtuMEAERzGpgERq69sh8M5SHd": [],
     "5ERLGd5BXmzQ3YxsoVPxBaYkL1qThqtyX9DLj9DheqLUmEuV": [],
     "5EBuUXD6eXSSWVaT1NqaUQoAACUkAmEogzAfPQvDXTEQZ8Ff": [],
     "5EuxqP2Jx9moa2aGCNijvkyNgY6WHU9onYbt6rYVB9X1FPrN": [],
     "5CoD2zfW1EwZRpuFvw4Pz7Q2KS2encKeycwkA6eXLskFZ57b": [],
     "5F29KYWdFmsg567Gb5BjEtd9FMJT9NPw5XyWeB86EXJi6cBZ": [],
     "5DLmDmaemU3rnQY5HCeWLCvvsSaw4wKD82aX7SwDWFEnuyi5": [],
+    "5FLYvgSLABgFkgK3m1KQJNm1wEHUimp1xRxePsedRG6N2yQC": [
+      "owner",
+      "validator"
+    ],
     "5H4A6Uk26q1LgCbz2vCQCMN19rRMVELG8k8pzvyxCCWykHC3": [],
     "5E25iunwL2ah4wt171Yd5kVAbkwEVT94N5hygM7hwZuwEvPV": [],
     "5DkV8twUvLNLgtkVLq56zuVpJt4V2N3wHPg5raKUnWffe1d5": [],
     "5H6JVDicq9HGt1ibkSUcCH1hj6y5YK98x9mMBQx4KpP4rJ59": [],
     "5HikgRL2moAA7vM5t4vEcEzAUQSnVWphGhwYswCwKucVs6Ys": [],
-    "5FLYvgSLABgFkgK3m1KQJNm1wEHUimp1xRxePsedRG6N2yQC": [
-      "owner",
-      "validator"
-    ],
     "5EezuGcpFXePttE1RWkpeevtgb8qDpdNr8KGbNRdYPBRg3iz": [],
     "5EvzyoSkSbaqRi2kZaE1a4tZ5kbN47ycoN5hpRTewn9p4wVb": [],
     "5HBePh1buLSnB7HAekcYnUqQs5wLKSxTvzWSE5n67WCBYA4q": [],
@@ -94,20 +95,19 @@
     "5Ci1DAqDKzxeWSyd6zMkPYE7wMo7D9z4PcGdz1B8GVydpxAV": [],
     "5DkTAHMmySJhQkJ7Rd9CoXskase7Zs6DwnbUtnocrSExScjj": [],
     "5EkMm4mp1SvHEHpRXW7PG93KEAJ1cdMudQBFH7ftWeN5ek3D": [],
-    "5H6C6r6UrB4eE2wtWwJJRp75Yj4TG1Ug7Gt84VCcvSqZrPci": [],
-    "5He7ajPnGm6PxouosbQiNCh9xJD9N9TF8h9STEKZufqM5nCt": [],
-    "5ERRuD4DTT82Q7C2LHKnj9LJkseA78EZUbQTFqddqnxKRsKR": [],
     "5FHxxe8ZKYaNmGcSLdG5ekxXeZDhQnk9cbpHdsJW8RunGpSs": [
       "validator"
     ],
+    "5H6C6r6UrB4eE2wtWwJJRp75Yj4TG1Ug7Gt84VCcvSqZrPci": [],
+    "5He7ajPnGm6PxouosbQiNCh9xJD9N9TF8h9STEKZufqM5nCt": [],
+    "5ERRuD4DTT82Q7C2LHKnj9LJkseA78EZUbQTFqddqnxKRsKR": [],
     "5E7W3yL3Y4UaFfMHbYCRYEZusFDLrGneUc5viYS1oepYZK9V": [],
-    "5GbUvFyton7R69m3151QHyNMJVWSzfX8UspWPU3fMVYU7QBZ": [],
     "5GHg6ASHBdRrif356tZSs2gDLn73RwLXM8hRT7KquhoAjwWR": [],
+    "5GbUvFyton7R69m3151QHyNMJVWSzfX8UspWPU3fMVYU7QBZ": [],
     "5HKisem4LaHytpZ79wGhAXFGSt3CWdbaa5SnMn3haYbQiVDN": [],
     "5EwCxRzZxpE7j43gV1Q5rSPodMgghPmbjCZgrNvST65Tf6VB": [],
     "5DyMLUKuc6T3QFAXKd3w6dTcxmcH1WBZ1gDrRwJAnPf7N28w": [],
     "5Fs2NwT2kSorKfwCSnghSpQ7vgM5ckkiaTwxAV9BvNbhmdep": [],
-    "5CrU4SqHmmzo7cU8eGVU9HYHuVsBJh8rQcvUFDgZivKSTfgt": [],
     "5CFjSegGqcf5zWvKrzVc82StX6Ap59MZ93D5N2cdXNzPviKj": [],
     "5DFUkLowmnDSci9kSiniEGqzS6fe5d3EwJTN6WfyCZnensum": [],
     "5Do412cS21R7PKHUQYcb1QYSxsojWtE8sm8VvCf6jLKjAkJ1": [],
