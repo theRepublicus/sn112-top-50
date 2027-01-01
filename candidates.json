@@ -1,5 +1,5 @@
 {
-  "as_of": "2027-01-01T00:55:36.696818+00:00",
+  "as_of": "2027-01-01T11:18:41.098306+00:00",
   "roles": {
     "5C7sX7pdVXVMGPu8ratNMTmC5gEsFrGqWJzvCNPQPya7eUAw": [
       "validator"
@@ -43,14 +43,14 @@
     "5Hizb9e86UXMLxRRkTpeHtofnEtYcAFLSy4og5M6zF363WdN": [],
     "5HHEX3xEkP483qsioL7x2pGQa4mkWzSb5vxyGLUF2JRpqcfd": [],
     "5E7566nBb23nPsZ6rHj2d47EUv3XjvHrS1yPePrRXpEt9b1k": [],
-    "5FWZDhKBi8nABn7juLu2Ly4MJ3LVtkQWNYuV1uy7mboytmux": [],
-    "5GKCuxn7AeQEvBaTydRZZ3LPKrrUALfNkh3BiHQoWyUHhvfo": [],
-    "5CyGSPZNqQMsWCEjqjTHLtyhtuMEAERzGpgERq69sh8M5SHd": [],
-    "5ERLGd5BXmzQ3YxsoVPxBaYkL1qThqtyX9DLj9DheqLUmEuV": [],
     "5FLYvgSLABgFkgK3m1KQJNm1wEHUimp1xRxePsedRG6N2yQC": [
       "owner",
       "validator"
     ],
+    "5FWZDhKBi8nABn7juLu2Ly4MJ3LVtkQWNYuV1uy7mboytmux": [],
+    "5GKCuxn7AeQEvBaTydRZZ3LPKrrUALfNkh3BiHQoWyUHhvfo": [],
+    "5CyGSPZNqQMsWCEjqjTHLtyhtuMEAERzGpgERq69sh8M5SHd": [],
+    "5ERLGd5BXmzQ3YxsoVPxBaYkL1qThqtyX9DLj9DheqLUmEuV": [],
     "5EBuUXD6eXSSWVaT1NqaUQoAACUkAmEogzAfPQvDXTEQZ8Ff": [],
     "5EuxqP2Jx9moa2aGCNijvkyNgY6WHU9onYbt6rYVB9X1FPrN": [],
     "5CoD2zfW1EwZRpuFvw4Pz7Q2KS2encKeycwkA6eXLskFZ57b": [],
@@ -101,16 +101,18 @@
     "5He7ajPnGm6PxouosbQiNCh9xJD9N9TF8h9STEKZufqM5nCt": [],
     "5ERRuD4DTT82Q7C2LHKnj9LJkseA78EZUbQTFqddqnxKRsKR": [],
     "5GHg6ASHBdRrif356tZSs2gDLn73RwLXM8hRT7KquhoAjwWR": [],
-    "5E7W3yL3Y4UaFfMHbYCRYEZusFDLrGneUc5viYS1oepYZK9V": [],
     "5FHxxe8ZKYaNmGcSLdG5ekxXeZDhQnk9cbpHdsJW8RunGpSs": [
       "validator"
     ],
+    "5E7W3yL3Y4UaFfMHbYCRYEZusFDLrGneUc5viYS1oepYZK9V": [],
     "5HKisem4LaHytpZ79wGhAXFGSt3CWdbaa5SnMn3haYbQiVDN": [],
-    "5ChtWrS3UwxHFdXbgnUYzfbNR64FQgCXpXBpjudz4oZtjVdA": [],
     "5DyMLUKuc6T3QFAXKd3w6dTcxmcH1WBZ1gDrRwJAnPf7N28w": [],
     "5CFjSegGqcf5zWvKrzVc82StX6Ap59MZ93D5N2cdXNzPviKj": [],
     "5DFUkLowmnDSci9kSiniEGqzS6fe5d3EwJTN6WfyCZnensum": [],
     "5Do412cS21R7PKHUQYcb1QYSxsojWtE8sm8VvCf6jLKjAkJ1": [],
-    "5Ft267wSTd22PW5DumXYpJWka1qZaKT5JKbYomnTyZNmh9f4": []
+    "5Ft267wSTd22PW5DumXYpJWka1qZaKT5JKbYomnTyZNmh9f4": [
+      "miner"
+    ],
+    "5D9rD7KCcQ3tjVjJxJqPCRVVJvE7bWEvmPFW6LVdcemWkVfi": []
   }
 }
