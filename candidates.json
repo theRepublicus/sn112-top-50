@@ -1,5 +1,5 @@
 {
-  "as_of": "2027-01-02T08:27:11.399848+00:00",
+  "as_of": "2027-01-02T13:58:53.273917+00:00",
   "roles": {
     "5C7sX7pdVXVMGPu8ratNMTmC5gEsFrGqWJzvCNPQPya7eUAw": [
       "validator"
@@ -49,6 +49,7 @@
     "5E7566nBb23nPsZ6rHj2d47EUv3XjvHrS1yPePrRXpEt9b1k": [],
     "5FWZDhKBi8nABn7juLu2Ly4MJ3LVtkQWNYuV1uy7mboytmux": [],
     "5GKCuxn7AeQEvBaTydRZZ3LPKrrUALfNkh3BiHQoWyUHhvfo": [],
+    "5EvzyoSkSbaqRi2kZaE1a4tZ5kbN47ycoN5hpRTewn9p4wVb": [],
     "5CyGSPZNqQMsWCEjqjTHLtyhtuMEAERzGpgERq69sh8M5SHd": [],
     "5ERLGd5BXmzQ3YxsoVPxBaYkL1qThqtyX9DLj9DheqLUmEuV": [],
     "5EBuUXD6eXSSWVaT1NqaUQoAACUkAmEogzAfPQvDXTEQZ8Ff": [],
@@ -62,7 +63,6 @@
     "5H6JVDicq9HGt1ibkSUcCH1hj6y5YK98x9mMBQx4KpP4rJ59": [],
     "5HikgRL2moAA7vM5t4vEcEzAUQSnVWphGhwYswCwKucVs6Ys": [],
     "5EezuGcpFXePttE1RWkpeevtgb8qDpdNr8KGbNRdYPBRg3iz": [],
-    "5EvzyoSkSbaqRi2kZaE1a4tZ5kbN47ycoN5hpRTewn9p4wVb": [],
     "5HBePh1buLSnB7HAekcYnUqQs5wLKSxTvzWSE5n67WCBYA4q": [],
     "5CCexiEGRTUzdidTcomWY5a9yNLgb4HNr3X68YDhzYDVF8J5": [],
     "5C5YitzKnC3UwqoHF5qfWmEYy1B5Mx3hs11cvEd2KEfek5VQ": [],
@@ -77,6 +77,7 @@
     "5EM1HcnsANmkYCXSNRw64TKNQh7w7yNx5vm1pazgeG9ejfDA": [],
     "5EXFjXe5oB5P4iekUpn85SyNLqG7KMZfpK99AWVNnoNTvoH8": [],
     "5GuJG6oa9boxFXZCtyNxjt7SH7fVCVWMNbJY3mgc7JDDZ4jV": [],
+    "5FP5qvcaFLnTE9K7rgopGpHGEVTZjn1GqnhMqoe7JpPrMrDN": [],
     "5Dm2N31raaeptk8c5FG4ZowVrMKBi8qkf2vXy3stPAsZSg55": [],
     "5EwCxRzZxpE7j43gV1Q5rSPodMgghPmbjCZgrNvST65Tf6VB": [],
     "5G4529T37eaCEy64dRH8QhMyCr2iZSZnfRvo5EnRY1uC7EpB": [],
@@ -88,7 +89,6 @@
     "5ErBemeuAVK7BeUkNoPMoFXgcDwiufPfXR2UgXYpXu5dp31T": [],
     "5CUinZxGv38Pa6VeHMx8o3YAYxchZZTAeKJgvUF2EeHzyqyK": [],
     "5GNAZz4s7C8vGEsfe2usEbKahRZ27A2QBKC7yQW6WiSRMwMm": [],
-    "5FP5qvcaFLnTE9K7rgopGpHGEVTZjn1GqnhMqoe7JpPrMrDN": [],
     "5GCayQvgBF1hpKhMwpsw42DhJKWSj9uYe1i8gK5gjCkXEo7a": [],
     "5HpCU3F4xvBptKefHpSiRgXELTY5zu6ALctVihXWLi8Pwj6N": [],
     "5FscRcR9yaV812n1WkWN1jpm4phSDge5yZCRMWjB1dELqdzp": [],
@@ -113,6 +113,6 @@
       "miner"
     ],
     "5Do412cS21R7PKHUQYcb1QYSxsojWtE8sm8VvCf6jLKjAkJ1": [],
-    "5CMAJXori5CsgaycbHG6wVt5VvD45ztUtMLpJSCextDzGV7N": []
+    "5DPt4Ehx1ZJrehu3szzMei78twFtnwMDuHSu1WWZW79mdL5b": []
   }
 }
